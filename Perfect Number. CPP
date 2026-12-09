@@ -1,0 +1,43 @@
+#include <iostream>
+
+using namespace std;
+
+int  ReadPositiveNumber(string Message)
+{
+    int  Number = 0;
+    do
+    {
+       cout << Message << endl;
+       cin >> Number ;
+    }
+    while(Number < 0);
+   
+    return Number ;
+}
+
+    
+ int IsPerfectNumber(int Number)
+{
+    int Sum = 0;
+    for(int i = 1; i < Number; i++ )
+    {
+        if(Number % i == 0)
+        Sum += i ;
+    }
+        return Number == Sum;
+}
+
+void Printresults(int Number)
+{
+       if(IsPerfectNumber(Number))
+       cout << Number << " Is Perfect Number" << endl;
+       else
+       cout << Number << " Is Not Perfect Number" << endl;
+}  
+       
+int main () 
+{
+  Printresults(ReadPositiveNumber("Please enter a Positive Number ?")); 
+    return 0;
+}
+ 
